@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7b4fb0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Killa">
+<meta name="description" content="Killa · Salud, Ciclo y Bienestar · UNSAAC · Obstetricia">
+<title>Killa · Salud, Ciclo y Bienestar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237b4fb0'/%3E%3Cpath d='M40 14a20 20 0 1 0 12 30A16 16 0 0 1 40 14z' fill='%23ffd84d'/%3E%3C/svg%3E">
+<style>
+:root{
+  --morado:#7b4fb0; --morado2:#a35fbf; --morado-osc:#4a2a6e;
+  --lila:#e3d3f5; --lila2:#c9aee8; --rosa:#ffc7d4; --rosa2:#f48aa6;
+  --melo:#ffbfa3; --menta:#bfead6; --menta2:#7fd3b0; --turq:#a8e2dd;
+  --amar:#fff3c4; --amar2:#f0d27a; --texto:#2d2238; --gris:#6f6578;
+  --fondo:#fbf8fd; --blanco:#fff; --radio:18px;
+  --sombra:0 4px 14px rgba(90,50,130,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#ece6f2;color:var(--texto);font-size:15px;line-height:1.35}
+button{font:inherit;color:inherit;border:none;background:none;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100%;background:var(--fondo);position:relative;padding-bottom:calc(78px + env(safe-area-inset-bottom));box-shadow:0 0 30px rgba(0,0,0,.08)}
+
+/* ---------- Encabezado ---------- */
+header.top{background:linear-gradient(120deg,#6a3fa8 0%,#8b54b8 55%,#b06cc4 100%);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.brand{display:flex;flex-direction:column}
+.brand h1{font-size:30px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:.3px}
+.brand p{font-size:13px;opacity:.95;margin-top:2px}
+.avatar{width:54px;height:54px;border-radius:50%;background:#ffd6e2;border:3px solid rgba(255,255,255,.85);overflow:hidden;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.avatar svg{width:100%;height:100%;display:block}
+
+main{padding:14px 14px 10px}
+.view{display:none;animation:fade .25s ease}
+.view.activa{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.saludo{font-size:19px;font-weight:800;margin:2px 2px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.saludo .pin{font-size:14px;font-weight:700;background:var(--lila);color:var(--morado-osc);border-radius:20px;padding:4px 10px}
+
+/* ---------- Tarjeta ciclo ---------- */
+.ciclo{background:linear-gradient(180deg,#fff0f4 0%,#fff 60%,#fdf6ff 100%);border:2px solid #f6c4d3;border-radius:22px;box-shadow:var(--sombra);overflow:hidden;position:relative}
+.ciclo h2{text-align:center;color:var(--morado-osc);font-size:19px;padding:14px 10px 0}
+.flor-deco{position:absolute;top:8px;width:58px;height:58px;opacity:.9}
+.flor-deco.izq{left:8px}.flor-deco.der{right:8px;transform:scaleX(-1)}
+.anillo{display:flex;justify-content:center;padding:4px 0 0}
+.anillo svg{width:min(78vw,280px);height:auto}
+.leyenda{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;font-size:11.5px;color:var(--gris);padding:0 10px 8px}
+.leyenda span{display:inline-flex;align-items:center;gap:4px}
+.leyenda i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.recuerda{margin:4px 14px 12px;background:#fffdf3;border:1.5px solid #eadff3;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+.recuerda .foco{font-size:22px;line-height:1}
+.band{background:#fbe3ea;border-top:1.5px solid #f6c4d3;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:13.5px}
+.band b{font-weight:700}
+.band .txt{flex:1}
+.btn-mini{background:var(--morado);color:#fff;border-radius:20px;padding:6px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.alerta-retraso{margin:0 14px 12px;background:#fff1e6;border:1.5px solid #ffbf91;border-radius:14px;padding:10px 12px;font-size:13.5px}
+
+/* ---------- Cuadrícula ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tarjeta{border-radius:var(--radio);padding:12px;display:flex;gap:10px;align-items:flex-start;text-align:left;box-shadow:var(--sombra);min-height:96px;transition:transform .12s}
+.tarjeta:active{transform:scale(.97)}
+.tarjeta .ico{font-size:34px;line-height:1;flex-shrink:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.tarjeta h3{font-size:14px;font-weight:800;line-height:1.2;margin-bottom:4px}
+.tarjeta p{font-size:12px;color:#3f3449;line-height:1.25}
+.t-rosa{background:var(--rosa)}.t-lila{background:var(--lila2)}.t-melo{background:var(--melo)}.t-menta{background:var(--menta)}.t-turq{background:var(--turq);grid-column:1 / -1}
+
+.privacidad{background:var(--amar);border:1.5px solid var(--amar2);border-radius:16px;padding:11px 13px;display:flex;gap:10px;align-items:center;font-size:13px;margin-bottom:6px}
+.privacidad .cand{font-size:26px}
+.privacidad b{display:block;font-size:13.5px}
+
+/* ---------- Navegación ---------- */
+nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid #eee3f4;display:flex;justify-content:space-around;padding:6px 0 calc(8px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 -4px 14px rgba(90,50,130,.08)}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#8a8292;padding:4px 10px;border-radius:12px;min-width:70px}
+nav.tabs svg{width:26px;height:26px}
+nav.tabs button.activa{color:var(--morado);font-weight:700}
+nav.tabs button.activa svg{transform:translateY(-1px)}
+
+/* ---------- Secciones internas ---------- */
+.cab-sec{display:flex;align-items:center;gap:10px;margin:2px 0 12px}
+.cab-sec h2{font-size:20px;color:var(--morado-osc)}
+.volver{background:var(--lila);border-radius:50%;width:36px;height:36px;font-size:18px;font-weight:800;color:var(--morado-osc);flex-shrink:0}
+.caja{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);padding:14px;margin-bottom:12px}
+.caja h3{font-size:15.5px;margin-bottom:8px;color:var(--morado-osc)}
+.caja.rosa{background:#fff3f6}.caja.lila{background:#f7f1fd}.caja.menta{background:#effaf5}.caja.melo{background:#fff4ee}.caja.turq{background:#eefaf9}
+label.et{display:block;font-size:13px;font-weight:700;margin:10px 0 5px;color:#4b3e57}
+.campo{width:100%;border:1.5px solid #e1d5ec;border-radius:12px;padding:10px 12px;background:#fff;font-size:15px}
+.campo:focus{outline:2px solid var(--lila2);border-color:var(--lila2)}
+.fila{display:flex;gap:8px;align-items:center}
+.fila > *{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid #e1d5ec;background:#fff;border-radius:20px;padding:7px 12px;font-size:13.5px}
+.chip.on{background:var(--morado);border-color:var(--morado);color:#fff}
+.btn{display:block;width:100%;background:linear-gradient(120deg,#6a3fa8,#a35fbf);color:#fff;font-weight:800;border-radius:14px;padding:13px;font-size:15.5px;margin-top:14px;box-shadow:0 4px 10px rgba(106,63,168,.25)}
+.btn.sec{background:#fff;color:var(--morado);border:2px solid var(--lila2);box-shadow:none}
+.btn.rosa{background:linear-gradient(120deg,#ef6f93,#f59bb0)}
+.btn.peligro{background:#fff;color:#c0392b;border:2px solid #f3b8b1;box-shadow:none}
+.nota{font-size:12.5px;color:var(--gris);margin-top:8px}
+.vacio{text-align:center;color:var(--gris);font-size:13.5px;padding:14px 4px}
+.item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f0e8f6}
+.item:last-child{border-bottom:none}
+.item .em{font-size:22px;line-height:1.1}
+.item .cuerpo{flex:1;font-size:13.5px}
+.item .cuerpo b{font-size:14px}
+.item .acc{display:flex;gap:6px}
+.icono-btn{width:34px;height:34px;border-radius:50%;background:#f4edf9;font-size:16px}
+.check{width:28px;height:28px;border-radius:50%;border:2px solid var(--menta2);background:#fff;font-size:15px;color:#fff;flex-shrink:0}
+.check.on{background:var(--menta2)}
+.hecho .cuerpo{opacity:.55;text-decoration:line-through}
+.dato-grande{display:flex;gap:10px;margin-bottom:4px}
+.dato-grande div{flex:1;background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 6px rgba(90,50,130,.08)}
+.dato-grande b{display:block;font-size:20px;color:var(--morado-osc)}
+.dato-grande small{font-size:11.5px;color:var(--gris)}
+.grafico svg{width:100%;height:auto;display:block}
+.aviso-ok{background:#e9f8f0;border:1.5px solid var(--menta2);border-radius:12px;padding:10px;font-size:13px;margin-top:10px}
+.aviso-info{background:#f3ecfb;border:1.5px solid var(--lila2);border-radius:12px;padding:10px;font-size:13px;margin-top:10px}
+
+/* Calendario */
+.cal-cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-cab b{font-size:15px;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .dn{font-size:11px;color:var(--gris);font-weight:700}
+.cal .d{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;position:relative;background:#fff}
+.cal .d.per{background:#c79be6;color:#fff;font-weight:700}
+.cal .d.fer{background:#ffd0dc}
+.cal .d.ov{background:#f0708f;color:#fff;font-weight:700}
+.cal .d.hoy{outline:2.5px solid var(--morado);outline-offset:-2px}
+.cal .d.reg::after{content:"";position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--morado-osc)}
+.cal .d.otro{visibility:hidden}
+
+/* Aprende */
+.idioma{display:flex;background:#f1e7fa;border-radius:24px;padding:4px;margin-bottom:12px}
+.idioma button{flex:1;border-radius:20px;padding:9px;font-weight:700;color:var(--morado-osc);font-size:14px}
+.idioma button.on{background:#fff;box-shadow:0 2px 6px rgba(90,50,130,.15);color:var(--morado)}
+.filtros{display:flex;gap:7px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.filtros::-webkit-scrollbar{display:none}
+.ficha{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);margin-bottom:11px;overflow:hidden}
+.ficha .fcab{display:flex;gap:10px;align-items:center;padding:12px 14px;width:100%;text-align:left}
+.ficha .fcab .em{font-size:28px}
+.ficha .fcab b{flex:1;font-size:14.5px}
+.ficha .tag{font-size:11px;font-weight:800;border-radius:10px;padding:3px 8px}
+.tag.mito{background:#ffe0e6;color:#b4234a}.tag.metodo{background:#e3f6ee;color:#1f7a55}.tag.dato{background:#ece2fa;color:#5b2f91}
+.ficha .fcuerpo{display:none;padding:0 14px 14px;font-size:14px}
+.ficha.abierta .fcuerpo{display:block}
+.ficha .verdad{margin-top:8px;padding:9px 11px;border-radius:12px;background:#effaf5;border-left:4px solid var(--menta2)}
+.ficha .flecha{transition:transform .2s;color:var(--gris)}
+.ficha.abierta .flecha{transform:rotate(90deg)}
+
+/* Centros */
+.centro{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);padding:13px 14px;margin-bottom:11px;border-left:6px solid var(--turq)}
+.centro b{font-size:15px}
+.centro .meta{font-size:12.5px;color:var(--gris);margin:3px 0 6px}
+.centro .servs{display:flex;flex-wrap:wrap;gap:5px}
+.centro .servs span{background:#e5f6f4;color:#1d6c66;font-size:11.5px;border-radius:10px;padding:3px 8px;font-weight:600}
+.centro .acc{display:flex;gap:8px;margin-top:9px}
+.centro a.llamar{background:#1fa39a;color:#fff;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700;text-decoration:none}
+
+/* Modal y toast */
+.velo{position:fixed;inset:0;background:rgba(40,20,60,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.velo.abierto{display:flex}
+.modal{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;animation:sube .22s ease}
+@keyframes sube{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.modal h3{font-size:18px;color:var(--morado-osc);margin-bottom:6px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--morado-osc);color:#fff;padding:11px 16px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90%;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.toast.ver{opacity:1;transform:translateX(-50%)}
+
+/* Pantalla PIN */
+.bloqueo{position:fixed;inset:0;background:linear-gradient(160deg,#5d3596,#9a5cc0 60%,#c77fc9);z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:20px}
+.bloqueo.ver{display:flex}
+.bloqueo h2{font-size:26px;margin:10px 0 4px}
+.bloqueo p{opacity:.9;font-size:14px;text-align:center}
+.puntos{display:flex;gap:16px;margin:22px 0}
+.puntos i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;display:block}
+.puntos i.on{background:#fff}
+.puntos.error{animation:tiembla .4s}
+@keyframes tiembla{0%,100%{transform:none}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.teclado{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
+.teclado button{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:26px;font-weight:600}
+.teclado button:active{background:rgba(255,255,255,.35)}
+.teclado .vacio-t{visibility:hidden}
+.olvide{margin-top:20px;color:#fff;opacity:.85;text-decoration:underline;font-size:13.5px}
+.pin-campos{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.pin-campos input{width:52px;height:58px;text-align:center;font-size:26px;border:2px solid var(--lila2);border-radius:14px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="brand">
+      <h1>
+        <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><radialGradient id="gl" cx="40%" cy="40%" r="60%"><stop offset="0" stop-color="#fff6b0"/><stop offset="1" stop-color="#ffd23f"/></radialGradient></defs>
+          <path d="M38 6a26 26 0 1 0 20 40A21 21 0 0 1 38 6z" fill="url(#gl)" stroke="#f5b915" stroke-width="1.5"/>
+          <path d="M52 10l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff6b0"/>
+        </svg>
+        Killa
+      </h1>
+      <p>Salud, Ciclo y Bienestar · UNSAAC · Obstetricia</p>
+    </div>
+    <button class="avatar" id="btnAvatar" aria-label="Mi perfil y ajustes">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" fill="#ffd6e2"/>
+        <path d="M18 100c2-22 14-30 32-30s30 8 32 30z" fill="#e0567a"/>
+        <path d="M40 70h20v10a10 6 0 0 1-20 0z" fill="#c98a5e"/>
+        <path d="M22 46c0-22 12-34 28-34s28 12 28 34v26h-8V48H30v24h-8z" fill="#3b2418"/>
+        <ellipse cx="50" cy="48" rx="20" ry="23" fill="#d9a074"/>
+        <path d="M29 42c4-14 12-20 21-20s17 6 21 20c-8-6-14-10-21-10s-13 4-21 10z" fill="#3b2418"/>
+        <path d="M50 24v12" stroke="#2a180f" stroke-width="2"/>
+        <circle cx="42" cy="50" r="2.6" fill="#2a180f"/><circle cx="58" cy="50" r="2.6" fill="#2a180f"/>
+        <circle cx="37" cy="57" r="3.5" fill="#f08a9a" opacity=".6"/><circle cx="63" cy="57" r="3.5" fill="#f08a9a" opacity=".6"/>
+        <path d="M44 60q6 5 12 0" stroke="#8a3b2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M24 56c-4 8-3 20 0 30" stroke="#3b2418" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M76 56c4 8 3 20 0 30" stroke="#3b2418" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <circle cx="24" cy="88" r="3.5" fill="#e0567a"/><circle cx="76" cy="88" r="3.5" fill="#e0567a"/>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- =============== INICIO =============== -->
+    <section class="view activa" id="v-inicio">
+      <div class="saludo">¡Hola, hermana! 👋 <button class="pin" id="btnPin">(Acceso anónimo · PIN 🔒)</button></div>
+
+      <div class="ciclo">
+        <svg class="flor-deco izq" viewBox="0 0 60 60" aria-hidden="true"><g fill="#f7a6bd"><circle cx="18" cy="18" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="30" cy="25" r="6"/><circle cx="20" cy="29" r="6"/><circle cx="13" cy="23" r="5"/></g><circle cx="22" cy="21" r="4" fill="#ffd96a"/><path d="M6 52q14-10 20-24M14 44q-6-2-8-8M22 36q6-2 10 2" stroke="#b89ad8" stroke-width="2" fill="none"/><g fill="#cdb4ea"><ellipse cx="44" cy="10" rx="5" ry="2.5" transform="rotate(-30 44 10)"/><ellipse cx="50" cy="20" rx="5" ry="2.5" transform="rotate(20 50 20)"/></g></svg>
+        <svg class="flor-deco der" viewBox="0 0 60 60" aria-hidden="true"><g fill="#f7a6bd"><circle cx="18" cy="18" r="6"/><circle cx="28" cy="14" r="6"/><circle cx="30" cy="25" r="6"/><circle cx="20" cy="29" r="6"/><circle cx="13" cy="23" r="5"/></g><circle cx="22" cy="21" r="4" fill="#ffd96a"/><path d="M6 52q14-10 20-24M14 44q-6-2-8-8M22 36q6-2 10 2" stroke="#b89ad8" stroke-width="2" fill="none"/><g fill="#cdb4ea"><ellipse cx="44" cy="10" rx="5" ry="2.5" transform="rotate(-30 44 10)"/><ellipse cx="50" cy="20" rx="5" ry="2.5" transform="rotate(20 50 20)"/></g></svg>
+        <h2 id="tituloDia">Hoy es Día 12 de tu ciclo</h2>
+        <div class="anillo" id="anillo"></div>
+        <div class="leyenda">
+          <span><i style="background:#b98ad9"></i>Periodo</span>
+          <span><i style="background:#dcc8f2"></i>Folicular</span>
+          <span><i style="background:#f59bb0"></i>Fase fértil</span>
+          <span><i style="background:#8fdcc0"></i>Lútea</span>
+        </div>
+        <div id="alertaRetraso"></div>
+        <div class="recuerda"><span class="foco">💡</span><div><b>Recuerda:</b> Esta app es para conocerte mejor. Para cuidarte, ¡usa siempre condón u otro método moderno!</div></div>
+        <div class="band">
+          <span style="font-size:20px">⌚</span>
+          <div class="txt"><b>Killa Band conectada</b> · <span id="tempTexto">Temperatura anoche: 36.4 °C</span></div>
+          <button class="btn-mini" id="btnTemp">✏️ Registrar</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <button class="tarjeta t-rosa" data-ir="registrar"><span class="ico">🗓️</span><div><h3>📝 Registro de Ciclo y Síntomas</h3><p>Anota tu periodo, cólicos, ánimo y método usado</p></div></button>
+        <button class="tarjeta t-lila" data-ir="fertil"><span class="ico">🌡️</span><div><h3>📈 Ventana Fértil y Temperatura</h3><p>Conoce tus días fértiles y confirma tu ovulación</p></div></button>
+        <button class="tarjeta t-melo" data-ir="aprende"><span class="ico">📖</span><div><h3>📚 Aprende sin Mitos (Castellano y Quechua)</h3><p>Métodos anticonceptivos y salud validados por Obstetras</p></div></button>
+        <button class="tarjeta t-menta" data-ir="recordatorios"><span class="ico">🔔</span><div><h3>Recordatorios y Alertas</h3><p>Tus pastillas, inyecciones, citas y aviso de retrasos</p></div></button>
+        <button class="tarjeta t-turq" data-ir="centros"><span class="ico">📍</span><div><h3>Centros de Salud en Andahuaylas</h3><p>Encuentra atención joven, confiable y gratuita</p></div></button>
+      </div>
+
+      <div class="privacidad"><span class="cand">🔒</span><div><b>Base de datos guardada solo en tu teléfono (Ley N.º 29733)</b>⚡ Funciona 100% sin internet · 100% privado y seguro</div></div>
+    </section>
+
+    <!-- =============== REGISTRAR =============== -->
+    <section class="view" id="v-registrar">
+      <div class="cab-sec"><h2>📝 Registro de Ciclo y Síntomas</h2></div>
+
+      <div class="caja rosa">
+        <div class="cal-cab">
+          <button class="icono-btn" id="calPrev" aria-label="Mes anterior">‹</button>
+          <b id="calTitulo"></b>
+          <button class="icono-btn" id="calNext" aria-label="Mes siguiente">›</button>
+        </div>
+        <div class="cal" id="calendario"></div>
+        <p class="nota">Toca un día para registrarlo. 🟣 periodo · 🌸 fértil (estimado) · punto = día con registro</p>
+      </div>
+
+      <div class="caja">
+        <h3 id="regTitulo">Registro de hoy</h3>
+        <label class="et" for="regFecha">Fecha</label>
+        <input type="date" class="campo" id="regFecha">
+
+        <label class="et">Sangrado</label>
+        <div class="chips" id="chFlujo"></div>
+
+        <label class="et">Síntomas</label>
+        <div class="chips" id="chSintomas"></div>
+
+        <label class="et">¿Cómo te sientes?</label>
+        <div class="chips" id="chAnimo"></div>
+
+        <label class="et">Método usado</label>
+        <div class="chips" id="chMetodo"></div>
+
+        <label class="et">Relaciones</label>
+        <div class="chips" id="chRelacion"></div>
+
+        <label class="et" for="regNota">Nota (opcional)</label>
+        <textarea class="campo" id="regNota" rows="2" placeholder="Ej.: dolor leve por la tarde"></textarea>
+
+        <button class="btn" id="btnGuardarReg">Guardar registro</button>
+        <button class="btn rosa" id="btnIniPeriodo">🩸 Hoy (esta fecha) empezó mi periodo</button>
+      </div>
+
+      <div class="caja lila">
+        <h3>⚙️ Mi ciclo</h3>
+        <div class="fila">
+          <div><label class="et" for="cfgCiclo">Duración del ciclo (días)</label><input type="number" min="21" max="45" class="campo" id="cfgCiclo"></div>
+          <div><label class="et" for="cfgPeriodo">Días de sangrado</label><input type="number" min="2" max="10" class="campo" id="cfgPeriodo"></div>
+        </div>
+        <label class="et" for="cfgUltima">Primer día de tu última regla</label>
+        <input type="date" class="campo" id="cfgUltima">
+        <button class="btn sec" id="btnGuardarCfg">Actualizar mi ciclo</button>
+        <p class="nota" id="promedioCiclo"></p>
+      </div>
+
+      <div class="caja">
+        <h3>📋 Historial</h3>
+        <div id="historial"></div>
+      </div>
+    </section>
+
+    <!-- =============== FÉRTIL =============== -->
+    <section class="view" id="v-fertil">
+      <div class="cab-sec"><button class="volver" data-ir="inicio" aria-label="Volver">‹</button><h2>📈 Ventana Fértil y Temperatura</h2></div>
+
+      <div class="caja lila">
+        <h3>🌸 Tu ventana fértil (estimada)</h3>
+        <div class="dato-grande">
+          <div><b id="fVentana">–</b><small>Días fértiles</small></div>
+          <div><b id="fOvul">–</b><small>Ovulación estimada</small></div>
+        </div>
+        <div class="dato-grande">
+          <div><b id="fProx">–</b><small>Próximo periodo</small></div>
+          <div><b id="fFase">–</b><small>Fase de hoy</small></div>
+        </div>
+        <div class="aviso-info">⚠️ Es una <b>estimación</b>. Contar días no es un método seguro, sobre todo si tus ciclos son irregulares. Para evitar un embarazo usa condón u otro método moderno.</div>
+      </div>
+
+      <div class="caja">
+        <h3>🌡️ Temperatura basal (Killa Band)</h3>
+        <div class="fila">
+          <input type="date" class="campo" id="tFecha">
+          <input type="number" step="0.01" min="35" max="38.5" inputmode="decimal" class="campo" id="tValor" placeholder="36.40">
+        </div>
+        <button class="btn" id="btnGuardarTemp">Guardar temperatura</button>
+        <div class="grafico" id="grafico" style="margin-top:12px"></div>
+        <div id="ovulacionMsg"></div>
+        <p class="nota">Mídela al despertar, antes de levantarte, a la misma hora. Un ascenso sostenido de ~0.2–0.5 °C durante 3 días <b>confirma</b> que la ovulación ya ocurrió; no la anticipa.</p>
+      </div>
+
+      <div class="caja">
+        <h3>Últimas temperaturas</h3>
+        <div id="listaTemps"></div>
+      </div>
+    </section>
+
+    <!-- =============== APRENDE =============== -->
+    <section class="view" id="v-aprende">
+      <div class="cab-sec"><h2 id="aprTitulo">📚 Aprende sin Mitos</h2></div>
+      <div class="idioma">
+        <button id="lngEs" class="on">🇵🇪 Castellano</button>
+        <button id="lngQu">🌄 Quechua</button>
+      </div>
+      <div class="filtros" id="filtros"></div>
+      <div id="fichas"></div>
+      <p class="nota" id="notaQuechua"></p>
+    </section>
+
+    <!-- =============== RECORDATORIOS =============== -->
+    <section class="view" id="v-recordatorios">
+      <div class="cab-sec"><button class="volver" data-ir="inicio" aria-label="Volver">‹</button><h2>🔔 Recordatorios y Alertas</h2></div>
+
+      <div id="alertaRetraso2"></div>
+
+      <div class="caja menta">
+        <h3>Para hoy</h3>
+        <div id="recHoy"></div>
+      </div>
+
+      <div class="caja">
+        <h3>➕ Nuevo recordatorio</h3>
+        <label class="et">Tipo</label>
+        <div class="chips" id="chTipo"></div>
+        <label class="et" for="rTitulo">Descripción</label>
+        <input class="campo" id="rTitulo" placeholder="Ej.: Tomar pastilla anticonceptiva">
+        <div class="fila">
+          <div><label class="et" for="rFecha">Fecha</label><input type="date" class="campo" id="rFecha"></div>
+          <div><label class="et" for="rHora">Hora</label><input type="time" class="campo" id="rHora" value="08:00"></div>
+        </div>
+        <label class="et" for="rRepite">Repetir</label>
+        <select class="campo" id="rRepite">
+          <option value="no">Una sola vez</option>
+          <option value="diario">Todos los días</option>
+          <option value="mensual">Cada mes (mismo día)</option>
+          <option value="trimestral">Cada 3 meses</option>
+        </select>
+        <button class="btn" id="btnAgregarRec">Agregar recordatorio</button>
+        <button class="btn sec" id="btnNotif">🔔 Permitir notificaciones</button>
+        <p class="nota">Los avisos aparecen mientras la app está abierta o en segundo plano reciente. Revisa esta lista cada día.</p>
+      </div>
+
+      <div class="caja">
+        <h3>📋 Todos mis recordatorios</h3>
+        <div id="recTodos"></div>
+      </div>
+    </section>
+
+    <!-- =============== CENTROS =============== -->
+    <section class="view" id="v-centros">
+      <div class="cab-sec"><h2>📍 Centros de Salud en Andahuaylas</h2></div>
+      <div class="caja turq">
+        <b>💚 Atención joven, confiable y gratuita</b>
+        <p class="nota" style="color:#2d2238">Pide atención en el <b>servicio diferenciado para adolescentes</b>. Con el SIS, la orientación y los métodos anticonceptivos son gratuitos. Tu consulta es confidencial.</p>
+      </div>
+      <div id="listaCentros"></div>
+      <div class="caja">
+        <h3>➕ Agregar un centro o contacto</h3>
+        <input class="campo" id="cNombre" placeholder="Nombre del centro">
+        <input class="campo" id="cDir" placeholder="Dirección / referencia" style="margin-top:8px">
+        <input class="campo" id="cTel" placeholder="Teléfono (opcional)" inputmode="tel" style="margin-top:8px">
+        <button class="btn sec" id="btnAgregarCentro">Guardar centro</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="inicio" class="activa">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.5 2.5a9.5 9.5 0 1 0 7 13.6A8 8 0 0 1 14.5 2.5z"/></svg>Inicio</button>
+    <button data-tab="registrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>Registrar</button>
+    <button data-tab="aprende">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg>Aprende</button>
+    <button data-tab="centros">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><path d="M12 7v6M9 10h6" stroke-linecap="round"/></svg>Centros</button>
+  </nav>
+</div>
+
+<!-- Modal genérico -->
+<div class="velo" id="velo"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<!-- Pantalla de bloqueo PIN -->
+<div class="bloqueo" id="bloqueo">
+  <svg width="64" height="64" viewBox="0 0 64 64"><path d="M38 6a26 26 0 1 0 20 40A21 21 0 0 1 38 6z" fill="#ffd84d"/></svg>
+  <h2>Killa</h2>
+  <p>Ingresa tu PIN de 4 dígitos</p>
+  <div class="puntos" id="puntos"><i></i><i></i><i></i><i></i></div>
+  <div class="teclado" id="teclado"></div>
+  <button class="olvide" id="btnOlvide">¿Olvidaste tu PIN?</button>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= Utilidades ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const CLAVE = "killa_datos_v1";
+const DIA = 86400000;
+
+function hoyStr(){ return fechaStr(new Date()); }
+function fechaStr(d){ const z=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate()); }
+function aFecha(s){ const p=s.split("-"); return new Date(+p[0], +p[1]-1, +p[2], 12); }
+function sumarDias(s,n){ const d=aFecha(s); d.setDate(d.getDate()+n); return fechaStr(d); }
+function difDias(a,b){ return Math.round((aFecha(b)-aFecha(a))/DIA); }
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const MESC=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function bonita(s){ const d=aFecha(s); return d.getDate()+" "+MESC[d.getMonth()]; }
+function esc(t){ return String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function hashPin(pin,sal){ let h=2166136261; const s=sal+":"+pin+":killa"; for(let r=0;r<500;r++){ for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } h^=r; } return h.toString(16); }
+
+/* ================= Datos (localStorage) ================= */
+function porDefecto(){
+  return {
+    pinHash:null, pinSal:null,
+    ciclo:28, periodo:5,
+    ultima: sumarDias(hoyStr(), -11),   // demo: hoy = Día 12
+    periodos:[], registros:{}, temps:{},
+    recordatorios:[], centrosExtra:[], idioma:"es"
+  };
+}
+let D;
+try{ D = Object.assign(porDefecto(), JSON.parse(localStorage.getItem(CLAVE)||"{}")); }catch(e){ D = porDefecto(); }
+if(!localStorage.getItem(CLAVE)){
+  // Temperatura de ejemplo para que se vea como en el diseño
+  D.temps[sumarDias(hoyStr(),-1)] = 36.4;
+}
+function guardar(){ try{ localStorage.setItem(CLAVE, JSON.stringify(D)); }catch(e){ aviso("No se pudo guardar (memoria llena)"); } }
+guardar();
+
+/* ================= Toast y modal ================= */
+let tToast;
+function aviso(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("ver"); clearTimeout(tToast); tToast=setTimeout(()=>t.classList.remove("ver"),2600); }
+function abrirModal(html){ $("#modal").innerHTML=html; $("#velo").classList.add("abierto"); }
+function cerrarModal(){ $("#velo").classList.remove("abierto"); }
+$("#velo").addEventListener("click",e=>{ if(e.target.id==="velo") cerrarModal(); });
+function confirmar(titulo,texto,okTxt,fn){
+  abrirModal(`<h3>${titulo}</h3><p class="nota" style="font-size:14px;color:#2d2238">${texto}</p>
+    <button class="btn peligro" id="mOk">${okTxt}</button><button class="btn sec" id="mNo">Cancelar</button>`);
+  $("#mOk").onclick=()=>{ cerrarModal(); fn(); };
+  $("#mNo").onclick=cerrarModal;
+}
+
+/* ================= Cálculos del ciclo ================= */
+function diaCiclo(fecha){ return difDias(D.ultima, fecha||hoyStr()) + 1; }
+function diaOvulacion(){ return Math.max(8, D.ciclo - 14); }
+function fasePara(dia){
+  const ov=diaOvulacion();
+  if(dia<1) return {k:"antes",n:"—"};
+  if(dia<=D.periodo) return {k:"per",n:"Menstruación"};
+  if(dia===ov) return {k:"ov",n:"Ovulación (estimada)"};
+  if(dia>=ov-5 && dia<=ov+1) return {k:"fer",n:"Fase fértil"};
+  if(dia<ov-5) return {k:"fol",n:"Fase folicular"};
+  if(dia<=D.ciclo) return {k:"lut",n:"Fase lútea"};
+  return {k:"ret",n:"Retraso"};
+}
+// Fase para cualquier fecha (proyecta ciclos hacia adelante y atrás)
+function faseFecha(f){
+  let d=diaCiclo(f);
+  if(d>D.ciclo && difDias(hoyStr(),f)>0) d=((d-1)%D.ciclo)+1;          // futuro: proyectar
+  if(d<1){ d=((d-1)%D.ciclo+D.ciclo)%D.ciclo+1; }                       // pasado: retroproyectar
+  if(d>D.ciclo) return {k:"ret",n:"Retraso"};
+  return fasePara(d);
+}
+function promedioCiclos(){
+  const p=[...D.periodos].sort(); if(p.length<2) return null;
+  const difs=[]; for(let i=1;i<p.length;i++){ const x=difDias(p[i-1],p[i]); if(x>=15&&x<=60) difs.push(x); }
+  if(!difs.length) return null;
+  return Math.round(difs.reduce((a,b)=>a+b,0)/difs.length);
+}
+
+/* ================= Anillo / flor ================= */
+const COL={per:"#b98ad9",fol:"#dcc8f2",fer:"#f59bb0",ov:"#ef6f90",lut:"#8fdcc0"};
+function dibujarAnillo(){
+  const N=Math.min(Math.max(D.ciclo,21),45), hoy=diaCiclo(), f=fasePara(hoy);
+  const cx=150, cy=150; let petalos="";
+  for(let i=0;i<N;i++){
+    const dia=i+1, fase=fasePara(dia).k, ang=i*360/N;
+    const act = dia===Math.min(hoy,N);
+    const col = COL[fase]||"#dcc8f2";
+    const ry = act?38:32, rx = Math.min(15, 300/N);
+    const cyP = cy-92-(act?6:0);
+    petalos += `<g transform="rotate(${ang} ${cx} ${cy})"><ellipse cx="${cx}" cy="${cyP}" rx="${rx}" ry="${ry}" fill="${col}" stroke="${act?"#6a3fa8":"#fff"}" stroke-width="${act?3:1.6}" opacity="${act?1:.95}"><title>Día ${dia}</title></ellipse></g>`;
+  }
+  let chispas="";
+  [[250,62],[262,230],[52,240],[236,40]].forEach(([x,y],i)=>{ const s=i%2?7:10; chispas+=`<path d="M${x} ${y-s}l${s*.3} ${s*.7} ${s*.7} ${s*.3}-${s*.7} ${s*.3}-${s*.3} ${s*.7}-${s*.3}-${s*.7}-${s*.7}-${s*.3} ${s*.7}-${s*.3}z" fill="${i%2?"#8fdcc0":"#f59bb0"}" opacity=".8"/>`; });
+  const diaTxt = hoy>N ? `+${hoy-D.ciclo}` : hoy;
+  $("#anillo").innerHTML = `<svg viewBox="0 0 300 300" role="img" aria-label="Día ${hoy} del ciclo, ${f.n}">
+    ${chispas}${petalos}
+    <circle cx="${cx}" cy="${cy}" r="70" fill="#fff" stroke="#e7d8f5" stroke-width="3"/>
+    <text x="150" y="146" text-anchor="middle" font-size="${hoy>N?30:38}" font-weight="800" fill="#4a2a6e">${hoy>N?"Retraso":"Día "+diaTxt}</text>
+    <text x="150" y="172" text-anchor="middle" font-size="16" fill="#2d2238">${hoy>N?(hoy-D.ciclo)+" días":esc(f.n)}</text>
+    <text x="150" y="192" text-anchor="middle" font-size="13" fill="#6f6578">(estimación)</text>
+  </svg>`;
+  $("#tituloDia").textContent = hoy>=1 ? `Hoy es Día ${hoy} de tu ciclo` : "Configura tu última regla";
+  const ret = hoy - D.ciclo;
+  const html = ret>=3 ? `<div class="alerta-retraso">⏰ <b>Tu periodo tiene ${ret} días de retraso.</b> Puede ser normal (estrés, cambios), pero si tuviste relaciones sin protección, hazte una prueba de embarazo y acude a tu centro de salud. <a href="#" data-ir="centros" style="color:#a3501c;font-weight:700">Ver centros</a></div>` : "";
+  $("#alertaRetraso").innerHTML=html; $("#alertaRetraso2").innerHTML=html;
+}
+
+/* ================= Temperatura ================= */
+function ultimaTemp(){
+  const ks=Object.keys(D.temps).sort(); if(!ks.length) return null;
+  const k=ks[ks.length-1]; return {f:k,v:D.temps[k]};
+}
+function textoTemp(){
+  const u=ultimaTemp();
+  if(!u){ $("#tempTexto").textContent="Sin temperatura registrada"; return; }
+  const dd=difDias(u.f,hoyStr());
+  const cuando = dd<=1 ? "anoche" : "el "+bonita(u.f);
+  $("#tempTexto").textContent=`Temperatura ${cuando}: ${Number(u.v).toFixed(1)} °C`;
+}
+function modalTemp(){
+  const u=ultimaTemp();
+  abrirModal(`<h3>🌡️ Registrar temperatura</h3>
+    <p class="nota">Ingresa la temperatura que marcó tu Killa Band o tu termómetro al despertar.</p>
+    <label class="et" for="mtF">Fecha de la medición</label><input type="date" class="campo" id="mtF" value="${hoyStr()}">
+    <label class="et" for="mtV">Temperatura (°C)</label><input type="number" step="0.01" min="35" max="38.5" inputmode="decimal" class="campo" id="mtV" value="${u?u.v:"36.40"}">
+    <button class="btn" id="mtOk">Guardar</button><button class="btn sec" id="mtNo">Cancelar</button>`);
+  $("#mtOk").onclick=()=>{ if(guardarTemp($("#mtF").value,$("#mtV").value)) cerrarModal(); };
+  $("#mtNo").onclick=cerrarModal;
+}
+function guardarTemp(f,v){
+  const n=parseFloat(String(v).replace(",","."));
+  if(!f){ aviso("Elige una fecha"); return false; }
+  if(isNaN(n)||n<35||n>38.5){ aviso("Ingresa una temperatura entre 35 y 38.5 °C"); return false; }
+  D.temps[f]=Math.round(n*100)/100; guardar(); refrescar(); aviso("Temperatura guardada ✅"); return true;
+}
+function detectarAscenso(){
+  const ks=Object.keys(D.temps).sort().filter(k=>difDias(k,hoyStr())<=45);
+  const v=ks.map(k=>D.temps[k]);
+  for(let i=6;i+2<v.length;i++){
+    const max6=Math.max(...v.slice(i-6,i));
+    if(v[i]>max6 && v[i+1]>max6 && v[i+2]>=max6+0.2) return ks[i];
+  }
+  return null;
+}
+function dibujarGrafico(){
+  const ks=Object.keys(D.temps).sort().filter(k=>difDias(k,hoyStr())<=35 && difDias(k,hoyStr())>=0);
+  if(ks.length<2){ $("#grafico").innerHTML=`<div class="vacio">Registra al menos 2 temperaturas para ver tu gráfico 📈</div>`; $("#ovulacionMsg").innerHTML=""; return; }
+  const W=320,H=170,pl=34,pr=10,pt=12,pb=26;
+  const vals=ks.map(k=>D.temps[k]);
+  let mn=Math.min(35.9,...vals)-0.05, mx=Math.max(37.1,...vals)+0.05;
+  const inicio=ks[0], total=Math.max(1,difDias(inicio,ks[ks.length-1]));
+  const X=k=>pl+(W-pl-pr)*difDias(inicio,k)/total, Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+  let ejes="";
+  for(let t=Math.ceil(mn*5)/5;t<=mx;t+=0.2){ const y=Y(t).toFixed(1); ejes+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#eee3f4"/><text x="${pl-4}" y="${+y+4}" font-size="10" text-anchor="end" fill="#8a8292">${t.toFixed(1)}</text>`; }
+  const pts=ks.map(k=>`${X(k).toFixed(1)},${Y(D.temps[k]).toFixed(1)}`).join(" ");
+  const asc=detectarAscenso(); let linea="";
+  if(asc){ const i=ks.indexOf(asc); if(i>=6){ const base=Math.max(...ks.slice(i-6,i).map(k=>D.temps[k]))+0.05; linea=`<line x1="${pl}" x2="${W-pr}" y1="${Y(base)}" y2="${Y(base)}" stroke="#ef6f90" stroke-dasharray="5 4"/>`; } }
+  const puntos=ks.map(k=>`<circle cx="${X(k).toFixed(1)}" cy="${Y(D.temps[k]).toFixed(1)}" r="4" fill="${k===asc?"#ef6f90":"#7b4fb0"}" stroke="#fff" stroke-width="1.5"><title>${bonita(k)}: ${D.temps[k]} °C</title></circle>`).join("");
+  $("#grafico").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de temperatura">${ejes}${linea}
+    <polyline points="${pts}" fill="none" stroke="#a35fbf" stroke-width="2.5" stroke-linejoin="round"/>${puntos}
+    <text x="${pl}" y="${H-6}" font-size="10" fill="#8a8292">${bonita(ks[0])}</text>
+    <text x="${W-pr}" y="${H-6}" font-size="10" fill="#8a8292" text-anchor="end">${bonita(ks[ks.length-1])}</text></svg>`;
+  $("#ovulacionMsg").innerHTML = asc
+    ? `<div class="aviso-ok">✅ <b>Ascenso térmico detectado desde el ${bonita(asc)}.</b> Tu ovulación probablemente ya ocurrió. Recuerda: la temperatura <b>confirma</b>, no anticipa.</div>`
+    : `<div class="aviso-info">Aún no se detecta un ascenso sostenido. Sigue registrando cada mañana.</div>`;
+}
+function listaTemps(){
+  const ks=Object.keys(D.temps).sort().reverse().slice(0,10);
+  $("#listaTemps").innerHTML = ks.length ? ks.map(k=>`<div class="item"><span class="em">🌡️</span><div class="cuerpo"><b>${Number(D.temps[k]).toFixed(2)} °C</b><br>${bonita(k)} · Día ${faseDia(k)}</div><div class="acc"><button class="icono-btn" data-borrar-temp="${k}" aria-label="Borrar">🗑️</button></div></div>`).join("") : `<div class="vacio">Sin temperaturas todavía</div>`;
+}
+function faseDia(f){ const d=diaCiclo(f); return d>=1?d:"–"; }
+
+/* ================= Ventana fértil ================= */
+function pintarFertil(){
+  const ov=diaOvulacion();
+  // Próximo ciclo a mostrar: si ya pasó la ventana, mostrar la del próximo ciclo
+  let base=D.ultima; const hoy=diaCiclo();
+  if(hoy>ov+1) base=sumarDias(D.ultima,D.ciclo);
+  const ini=sumarDias(base,ov-6), fin=sumarDias(base,ov), ovF=sumarDias(base,ov-1);
+  $("#fVentana").textContent=`${bonita(ini)} – ${bonita(fin)}`;
+  $("#fOvul").textContent=bonita(ovF);
+  $("#fProx").textContent=bonita(sumarDias(D.ultima,D.ciclo));
+  $("#fFase").textContent=fasePara(hoy).n;
+  $("#tFecha").value=hoyStr();
+  dibujarGrafico(); listaTemps();
+}
+
+/* ================= Registro ================= */
+const OPC={
+  flujo:[["ninguno","Ninguno"],["manchado","Manchado"],["leve","Leve 💧"],["moderado","Moderado 💧💧"],["abundante","Abundante 💧💧💧"]],
+  sintomas:[["colicos","Cólicos"],["cabeza","Dolor de cabeza"],["hinchazon","Hinchazón"],["senos","Senos sensibles"],["acne","Acné"],["cansancio","Cansancio"],["flujo","Flujo vaginal"],["nauseas","Náuseas"],["espalda","Dolor de espalda"]],
+  animo:[["feliz","😊 Feliz"],["tranquila","😌 Tranquila"],["triste","😢 Triste"],["irritable","😠 Irritable"],["ansiosa","😟 Ansiosa"],["cansada","😴 Cansada"]],
+  metodo:[["ninguno","Ninguno"],["condon","Condón"],["pastilla","Pastilla"],["inyectable","Inyectable"],["implante","Implante"],["diu","DIU (T de cobre)"],["aoe","Píldora de emergencia"]],
+  relacion:[["no","No hubo"],["protegida","Protegida 🛡️"],["sinproteccion","Sin protección"]]
+};
+const NOMBRE={}; Object.keys(OPC).forEach(g=>OPC[g].forEach(([k,n])=>NOMBRE[g+":"+k]=n));
+let sel={flujo:null,sintomas:[],animo:null,metodo:[],relacion:null};
+function chips(id,grupo,multiple){
+  const cont=$(id);
+  cont.innerHTML=OPC[grupo].map(([k,n])=>`<button class="chip" data-g="${grupo}" data-k="${k}">${n}</button>`).join("");
+  cont.onclick=e=>{
+    const b=e.target.closest(".chip"); if(!b) return;
+    const k=b.dataset.k;
+    if(multiple){ const a=sel[grupo]; const i=a.indexOf(k); i>=0?a.splice(i,1):a.push(k); }
+    else sel[grupo] = sel[grupo]===k ? null : k;
+    marcarChips();
+    if(grupo==="relacion" && k==="sinproteccion" && sel.relacion==="sinproteccion") aviso("Si fue hace menos de 72 h, la píldora de emergencia puede ayudarte. Acude a tu centro de salud.");
+  };
+}
+function marcarChips(){
+  $$("#v-registrar .chip").forEach(b=>{
+    const g=b.dataset.g,k=b.dataset.k,v=sel[g];
+    b.classList.toggle("on", Array.isArray(v)?v.includes(k):v===k);
+  });
+}
+function cargarRegistro(f){
+  const r=D.registros[f]||{};
+  sel={flujo:r.flujo||null,sintomas:[...(r.sintomas||[])],animo:r.animo||null,metodo:[...(r.metodo||[])],relacion:r.relacion||null};
+  $("#regNota").value=r.nota||"";
+  $("#regFecha").value=f;
+  $("#regTitulo").textContent = f===hoyStr() ? "Registro de hoy" : "Registro del "+bonita(f);
+  marcarChips();
+}
+function guardarRegistro(){
+  const f=$("#regFecha").value; if(!f){ aviso("Elige una fecha"); return; }
+  const r={flujo:sel.flujo,sintomas:sel.sintomas,animo:sel.animo,metodo:sel.metodo,relacion:sel.relacion,nota:$("#regNota").value.trim()};
+  const vacio=!r.flujo&&!r.sintomas.length&&!r.animo&&!r.metodo.length&&!r.relacion&&!r.nota;
+  if(vacio) delete D.registros[f]; else D.registros[f]=r;
+  guardar(); refrescar(); aviso(vacio?"Registro vacío eliminado":"Registro guardado ✅");
+}
+function iniciarPeriodo(){
+  const f=$("#regFecha").value||hoyStr();
+  if(difDias(hoyStr(),f)>0){ aviso("No puedes marcar un periodo en el futuro"); return; }
+  if(!D.periodos.includes(f)) D.periodos.push(f);
+  D.periodos.sort();
+  if(difDias(D.ultima,f)>=0 || !D.periodos.length) D.ultima=f;
+  else D.ultima=D.periodos[D.periodos.length-1];
+  const prom=promedioCiclos(); if(prom && prom>=21 && prom<=45) D.ciclo=prom;
+  if(!D.registros[f]) D.registros[f]={flujo:"moderado",sintomas:[],metodo:[]};
+  else if(!D.registros[f].flujo) D.registros[f].flujo="moderado";
+  guardar(); cargarRegistro(f); refrescar(); aviso("Inicio de periodo guardado 🩸 Tu ciclo se actualizó");
+}
+let calMes=new Date(); calMes.setDate(1);
+function dibujarCalendario(){
+  const a=calMes.getFullYear(), m=calMes.getMonth();
+  $("#calTitulo").textContent=MESES[m]+" "+a;
+  const primero=new Date(a,m,1,12), dias=new Date(a,m+1,0).getDate();
+  const off=(primero.getDay()+6)%7;
+  let h=["L","M","M","J","V","S","D"].map(x=>`<div class="dn">${x}</div>`).join("");
+  for(let i=0;i<off;i++) h+=`<div class="d otro"></div>`;
+  for(let d=1;d<=dias;d++){
+    const f=fechaStr(new Date(a,m,d,12)), ph=faseFecha(f).k, r=D.registros[f];
+    let c="d";
+    if(D.periodos.includes(f) || (r && r.flujo && r.flujo!=="ninguno")) c+=" per";
+    else if(ph==="per" && difDias(f,hoyStr())<0) c+=" per";
+    else if(ph==="per" && difDias(D.ultima,f)>=0 && diaCiclo(f)<=D.periodo) c+=" per";
+    else if(ph==="ov") c+=" ov";
+    else if(ph==="fer") c+=" fer";
+    if(f===hoyStr()) c+=" hoy";
+    if(r) c+=" reg";
+    h+=`<button class="${c}" data-f="${f}">${d}</button>`;
+  }
+  $("#calendario").innerHTML=h;
+}
+function historial(){
+  const ks=Object.keys(D.registros).sort().reverse().slice(0,20);
+  $("#historial").innerHTML = ks.length ? ks.map(k=>{
+    const r=D.registros[k], partes=[];
+    if(r.flujo&&r.flujo!=="ninguno") partes.push("🩸 "+NOMBRE["flujo:"+r.flujo]);
+    if(r.sintomas&&r.sintomas.length) partes.push(r.sintomas.map(s=>NOMBRE["sintomas:"+s]).join(", "));
+    if(r.animo) partes.push(NOMBRE["animo:"+r.animo]);
+    if(r.metodo&&r.metodo.length) partes.push("Método: "+r.metodo.map(s=>NOMBRE["metodo:"+s]).join(", "));
+    if(r.relacion) partes.push("Relaciones: "+NOMBRE["relacion:"+r.relacion]);
+    if(r.nota) partes.push("“"+esc(r.nota)+"”");
+    const dc=diaCiclo(k);
+    return `<div class="item"><span class="em">${D.periodos.includes(k)?"🩸":"🗓️"}</span><div class="cuerpo"><b>${bonita(k)}</b>${dc>=1?" · Día "+dc:""}<br>${partes.join(" · ")||"—"}</div><div class="acc"><button class="icono-btn" data-editar="${k}" aria-label="Editar">✏️</button><button class="icono-btn" data-borrar-reg="${k}" aria-label="Borrar">🗑️</button></div></div>`;
+  }).join("") : `<div class="vacio">Aún no tienes registros. ¡Empieza hoy! 🌸</div>`;
+  const prom=promedioCiclos();
+  $("#promedioCiclo").textContent = prom ? `Tu ciclo promedio según tus registros: ${prom} días (${D.periodos.length} periodos anotados).` : "Marca el inicio de cada periodo para calcular tu ciclo promedio.";
+}
+function cargarCfg(){ $("#cfgCiclo").value=D.ciclo; $("#cfgPeriodo").value=D.periodo; $("#cfgUltima").value=D.ultima; }
+
+/* ================= Aprende ================= */
+const FICHAS=[
+ {t:"mito",em:"🚫",es:{ti:"“En la primera relación no puedes quedar embarazada”",tx:"Mucha gente lo cree.",v:"FALSO. Puedes quedar embarazada desde la primera relación sexual, incluso si aún no tienes ciclos regulares. Usa condón desde la primera vez."},
+   qu:{ti:"“Ñawpaq kuti puñunakuspaqa manam wiksayakunkichu”",tx:"Achka runam chayta iñinku.",v:"MANAM CHIQAPCHU. Ñawpaq kutipipas wiksayakuytam atinki. Condónta churakuy ñawpaq kutimantapacha."}},
+ {t:"mito",em:"🚿",es:{ti:"“Lavarse después de la relación evita el embarazo”",tx:"Lavarse, orinar o saltar después no sirve.",v:"FALSO. Los espermatozoides llegan al útero en minutos. Solo un método moderno te protege."},
+   qu:{ti:"“Puñunakusqa qipata mayllakuspaqa manam wiksayakunkichu”",tx:"Mayllakuy, ispay utaq pawkachay manam yanapanchu.",v:"MANAM CHIQAPCHU. Musuq metodollam harkasunki."}},
+ {t:"mito",em:"💊",es:{ti:"“La píldora del día siguiente es abortiva”",tx:"La anticoncepción oral de emergencia (AOE) es segura.",v:"FALSO. La AOE impide o retrasa la ovulación; no interrumpe un embarazo. Tómala lo antes posible, dentro de las 72 horas tras una relación sin protección. No es un método de uso regular."},
+   qu:{ti:"“Paqarinpaq pastillaqa sulluchikuymi”",tx:"AOE hampiqa manam mana allinchu.",v:"MANAM CHIQAPCHU. AOE hampiqa ovulaciónta harkan utaq qipachin; manam sulluchinchu. Upyay 72 horas ukupi, aswan utqaylla aswan allinmi."}},
+ {t:"mito",em:"🌱",es:{ti:"“Los métodos modernos causan infertilidad”",tx:"Es una creencia común.",v:"FALSO. Al dejar el método, la fertilidad regresa. Con la inyección trimestral puede tardar algunos meses, pero vuelve."},
+   qu:{ti:"“Musuq metodokunaqa mana wawayuq kanaykipaqmi”",tx:"Achka runam chayta nin.",v:"MANAM CHIQAPCHU. Metodota saqispaqa wawayuq kaytam atinki."}},
+ {t:"mito",em:"📅",es:{ti:"“Si cuento mis días estoy protegida”",tx:"El calendario y esta app te ayudan a conocerte.",v:"NO ES SEGURO. Los ciclos en adolescentes suelen ser irregulares. Contar días no reemplaza a un método moderno."},
+   qu:{ti:"“Punchawkunata yupaspaqa harkasqam kani”",tx:"Kay appqa riqsikunaykipaqmi.",v:"MANAM SEGURUCHU. Ciclo mana kikin kaptinqa manam harkasunkichu. Musuq metodota servikuy."}},
+ {t:"metodo",em:"🛡️",es:{ti:"Condón (masculino y femenino)",tx:"Es el único método que te protege del embarazo y de las ITS, incluido el VIH.",v:"Úsalo en cada relación, de principio a fin. Revisa la fecha de vencimiento. Es gratuito en tu centro de salud."},
+   qu:{ti:"Condón (qaripaq, warmipaq)",tx:"Sapallanmi wiksayakuymanta hinallataq ITS/VIH unquykunamanta harkasunki.",v:"Sapa kutin churakuy, qallariymanta tukukuykama. Hampiq wasipi mana qullqiyuqmi."}},
+ {t:"metodo",em:"💊",es:{ti:"Píldora anticonceptiva",tx:"Se toma una pastilla todos los días a la misma hora.",v:"Muy eficaz si no olvidas tomarla. Usa la sección de Recordatorios. No protege de ITS: combínala con condón."},
+   qu:{ti:"Pastilla anticonceptiva",tx:"Sapa punchaw kikin horapi huk pastillata upyanki.",v:"Allinmi mana qunqaspaqa. Recordatoriota churay. ITSmanta manam harkanchu: condónwan kuska servikuy."}},
+ {t:"metodo",em:"💉",es:{ti:"Inyectable (mensual o trimestral)",tx:"Una inyección cada mes o cada 3 meses.",v:"Acude puntual a tu cita. Agrega un recordatorio para no olvidarla. No protege de ITS."},
+   qu:{ti:"Inyectable (killan killan utaq kimsa killapi)",tx:"Huk inyección sapa killa utaq kimsa killapi.",v:"Citaykiman chayay. Recordatoriota churay mana qunqanaykipaq."}},
+ {t:"metodo",em:"📍",es:{ti:"Implante y DIU (larga duración)",tx:"El implante es una varilla pequeña en el brazo (3 años). El DIU de cobre se coloca en el útero (hasta 10–12 años).",v:"Son de los métodos más eficaces y se pueden retirar cuando quieras. Pregunta en tu centro de salud."},
+   qu:{ti:"Implante hinallataq DIU (unay watakunapaq)",tx:"Implanteqa rikra ukupi huch'uy varillam (3 wata). DIUqa wawa wasi ukupim churakun.",v:"Ancha allin metodokunam, munaspaykiqa hurqukuytam atinki. Hampiq wasipi tapukuy."}},
+ {t:"dato",em:"🌡️",es:{ti:"¿Qué mide la Killa Band?",tx:"Tu temperatura basal sube un poco (0.2–0.5 °C) después de ovular.",v:"La temperatura CONFIRMA que la ovulación ya pasó, pero no la anticipa. Killa Band es para autoconocimiento: NO es un método anticonceptivo."},
+   qu:{ti:"¿Imatataq Killa Band tupun?",tx:"Ovulación qipatam cuerpoykiq temperaturan huk chikanta wiñan.",v:"Temperaturaqa ovulación kasqanta takyachin, manam ñawpaqmanta willanchu. Killa Bandqa manam anticonceptivo metodochu."}},
+ {t:"dato",em:"🤝",es:{ti:"Tus derechos",tx:"Tienes derecho a recibir información y orientación en salud sexual y reproductiva de forma confidencial.",v:"Pide atención en el servicio diferenciado para adolescentes de tu centro de salud. Nadie debe juzgarte."},
+   qu:{ti:"Derechoykikuna",tx:"Salud sexual nisqamanta willakuyta pakallapi chaskiyta atinki.",v:"Hampiq wasipi adolescentekunapaq atenciónta mañakuy. Pipas manam juzgasunkichu."}}
+];
+let filtro="todos";
+function pintarAprende(){
+  const qu=D.idioma==="qu";
+  $("#lngEs").classList.toggle("on",!qu); $("#lngQu").classList.toggle("on",qu);
+  $("#aprTitulo").textContent = qu ? "📚 Mana llullakunawan yachay" : "📚 Aprende sin Mitos";
+  const F=qu?{todos:"Llapan",mito:"Llullakuna",metodo:"Metodokuna",dato:"Yachanapaq"}:{todos:"Todos",mito:"Mitos",metodo:"Métodos",dato:"Datos clave"};
+  $("#filtros").innerHTML=Object.keys(F).map(k=>`<button class="chip ${filtro===k?"on":""}" data-filtro="${k}">${F[k]}</button>`).join("");
+  const TAG=qu?{mito:"LLULLA",metodo:"METODO",dato:"YACHAY"}:{mito:"MITO",metodo:"MÉTODO",dato:"DATO"};
+  $("#fichas").innerHTML=FICHAS.filter(f=>filtro==="todos"||f.t===filtro).map((f,i)=>{
+    const c=qu?f.qu:f.es;
+    return `<div class="ficha"><button class="fcab" data-ficha><span class="em">${f.em}</span><b>${esc(c.ti)}</b><span class="tag ${f.t}">${TAG[f.t]}</span><span class="flecha">›</span></button>
+      <div class="fcuerpo"><p>${esc(c.tx)}</p><div class="verdad">${esc(c.v)}</div></div></div>`;
+  }).join("");
+  $("#notaQuechua").textContent = qu ? "Quechua Chanka (Apurímac). Traducción referencial: revísala con una persona quechuahablante antes de usarla con pacientes." : "Información basada en guías del MINSA. Ante dudas, consulta a una obstetra.";
+}
+
+/* ================= Recordatorios ================= */
+const TIPOS=[["pastilla","💊 Pastilla"],["inyeccion","💉 Inyección"],["cita","🩺 Cita"],["otro","⭐ Otro"]];
+const EMO={pastilla:"💊",inyeccion:"💉",cita:"🩺",otro:"⭐"};
+let tipoSel="pastilla";
+function pintarTipos(){
+  $("#chTipo").innerHTML=TIPOS.map(([k,n])=>`<button class="chip ${k===tipoSel?"on":""}" data-tipo="${k}">${n}</button>`).join("");
+}
+function tocaHoy(r,f){
+  f=f||hoyStr(); const dd=difDias(r.fecha,f);
+  if(dd<0) return false;
+  if(r.repite==="diario") return true;
+  if(r.repite==="no") return dd===0;
+  const a=aFecha(r.fecha), b=aFecha(f); const meses=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();
+  if(b.getDate()!==a.getDate()) return false;
+  if(r.repite==="mensual") return meses>=0;
+  if(r.repite==="trimestral") return meses>=0 && meses%3===0;
+  return false;
+}
+function proxima(r){
+  for(let i=0;i<400;i++){ const f=sumarDias(hoyStr(),i); if(tocaHoy(r,f)) return f; }
+  return null;
+}
+const REP={no:"Una vez",diario:"Diario",mensual:"Mensual",trimestral:"Cada 3 meses"};
+function pintarRecordatorios(){
+  const h=hoyStr();
+  const hoy=D.recordatorios.filter(r=>tocaHoy(r,h)).sort((a,b)=>a.hora.localeCompare(b.hora));
+  $("#recHoy").innerHTML = hoy.length ? hoy.map(r=>{
+    const ok=(r.hechos||[]).includes(h);
+    return `<div class="item ${ok?"hecho":""}"><button class="check ${ok?"on":""}" data-hecho="${r.id}" aria-label="Marcar como hecho">✓</button><span class="em">${EMO[r.tipo]}</span><div class="cuerpo"><b>${esc(r.titulo)}</b><br>${r.hora} · ${REP[r.repite]}</div></div>`;
+  }).join("") : `<div class="vacio">Nada pendiente para hoy 🌿</div>`;
+  const todos=[...D.recordatorios].sort((a,b)=>(proxima(a)||"9").localeCompare(proxima(b)||"9"));
+  $("#recTodos").innerHTML = todos.length ? todos.map(r=>{
+    const p=proxima(r);
+    return `<div class="item"><span class="em">${EMO[r.tipo]}</span><div class="cuerpo"><b>${esc(r.titulo)}</b><br>${REP[r.repite]} · ${r.hora}${p?" · próximo: "+bonita(p):" · finalizado"}</div><div class="acc"><button class="icono-btn" data-borrar-rec="${r.id}" aria-label="Borrar">🗑️</button></div></div>`;
+  }).join("") : `<div class="vacio">Aún no tienes recordatorios</div>`;
+}
+function agregarRec(){
+  const t=$("#rTitulo").value.trim(), f=$("#rFecha").value, h=$("#rHora").value;
+  if(!t){ aviso("Escribe una descripción"); return; }
+  if(!f||!h){ aviso("Elige fecha y hora"); return; }
+  D.recordatorios.push({id:uid(),tipo:tipoSel,titulo:t,fecha:f,hora:h,repite:$("#rRepite").value,hechos:[],avisados:[]});
+  guardar(); $("#rTitulo").value=""; pintarRecordatorios(); aviso("Recordatorio agregado 🔔");
+}
+function revisarAlarmas(){
+  const h=hoyStr(), ahora=new Date(), hm=String(ahora.getHours()).padStart(2,"0")+":"+String(ahora.getMinutes()).padStart(2,"0");
+  let cambio=false;
+  D.recordatorios.forEach(r=>{
+    r.avisados=r.avisados||[]; r.hechos=r.hechos||[];
+    if(tocaHoy(r,h) && r.hora<=hm && !r.avisados.includes(h) && !r.hechos.includes(h)){
+      r.avisados.push(h); r.avisados=r.avisados.slice(-40); cambio=true;
+      const msg=EMO[r.tipo]+" "+r.titulo+" ("+r.hora+")";
+      aviso("🔔 Recordatorio: "+msg);
+      if(navigator.vibrate) navigator.vibrate([200,100,200]);
+      try{ if("Notification" in window && Notification.permission==="granted") new Notification("Killa · Recordatorio",{body:msg}); }catch(e){}
+    }
+  });
+  if(cambio){ guardar(); pintarRecordatorios(); }
+}
+
+/* ================= Centros ================= */
+const CENTROS=[
+  {n:"Hospital Regional “Hugo Pesce Pescetto”",d:"Andahuaylas, Apurímac",tipo:"Hospital",s:["Emergencias 24 h","Obstetricia","Planificación familiar","Adolescentes"]},
+  {n:"Centro de Salud Andahuaylas",d:"Distrito de Andahuaylas",tipo:"Centro de salud",s:["Planificación familiar","Orientación adolescente","Prueba de embarazo"]},
+  {n:"Centro de Salud Talavera",d:"Distrito de Talavera",tipo:"Centro de salud",s:["Planificación familiar","Control prenatal","Consejería"]},
+  {n:"Centro de Salud San Jerónimo",d:"Distrito de San Jerónimo",tipo:"Centro de salud",s:["Planificación familiar","Consejería","Tamizaje de ITS"]}
+];
+function pintarCentros(){
+  let h=CENTROS.map(c=>`<div class="centro"><b>🏥 ${esc(c.n)}</b><div class="meta">${esc(c.tipo)} · ${esc(c.d)}</div><div class="servs">${c.s.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("");
+  h+=`<div class="centro" style="border-left-color:#f59bb0"><b>📞 Infosalud MINSA – Línea 113</b><div class="meta">Orientación gratuita en salud desde cualquier teléfono</div><div class="acc"><a class="llamar" href="tel:113">Llamar al 113</a></div></div>`;
+  h+=D.centrosExtra.map(c=>`<div class="centro" style="border-left-color:#c9aee8"><b>⭐ ${esc(c.n)}</b><div class="meta">${esc(c.d||"Agregado por ti")}</div><div class="acc">${c.t?`<a class="llamar" href="tel:${esc(c.t.replace(/[^0-9+]/g,""))}">📞 ${esc(c.t)}</a>`:""}<button class="icono-btn" data-borrar-centro="${c.id}" aria-label="Borrar">🗑️</button></div></div>`).join("");
+  h+=`<p class="nota">Horarios y servicios pueden variar: confirma en el establecimiento o llamando al 113.</p>`;
+  $("#listaCentros").innerHTML=h;
+}
+
+/* ================= PIN ================= */
+let pinIngresado="", desbloqueado=false;
+function pintarTeclado(){
+  const t=["1","2","3","4","5","6","7","8","9","","0","⌫"];
+  $("#teclado").innerHTML=t.map(x=>`<button class="${x===""?"vacio-t":""}" data-tecla="${x}" aria-label="${x==="⌫"?"Borrar":x}">${x}</button>`).join("");
+}
+function puntos(){ $$("#puntos i").forEach((p,i)=>p.classList.toggle("on",i<pinIngresado.length)); }
+$("#teclado").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tecla]"); if(!b) return;
+  const k=b.dataset.tecla; if(!k) return;
+  if(k==="⌫") pinIngresado=pinIngresado.slice(0,-1);
+  else if(pinIngresado.length<4) pinIngresado+=k;
+  puntos();
+  if(pinIngresado.length===4){
+    if(hashPin(pinIngresado,D.pinSal)===D.pinHash){ desbloqueado=true; setTimeout(()=>{ $("#bloqueo").classList.remove("ver"); pinIngresado=""; puntos(); aviso("¡Bienvenida, hermana! 🌙"); },150); }
+    else { const p=$("#puntos"); p.classList.add("error"); if(navigator.vibrate) navigator.vibrate(200); setTimeout(()=>{ p.classList.remove("error"); pinIngresado=""; puntos(); },420); }
+  }
+});
+$("#btnOlvide").onclick=()=>{
+  abrirModal(`<h3>¿Olvidaste tu PIN?</h3><p class="nota" style="font-size:14px;color:#2d2238">Por tu privacidad, Killa no guarda tu PIN en ningún servidor. La única forma de entrar es <b>borrar todos los datos</b> de la app y empezar de nuevo.</p>
+    <button class="btn peligro" id="mBorrarTodo">Borrar todo y empezar</button><button class="btn sec" id="mNo">Cancelar</button>`);
+  $("#velo").style.zIndex=90;
+  $("#mBorrarTodo").onclick=()=>{ localStorage.removeItem(CLAVE); location.reload(); };
+  $("#mNo").onclick=()=>{ cerrarModal(); $("#velo").style.zIndex=""; };
+};
+function modalPin(){
+  const tiene=!!D.pinHash;
+  abrirModal(`<h3>🔒 ${tiene?"Cambiar o quitar PIN":"Crear PIN de 4 dígitos"}</h3>
+    <p class="nota">Tu acceso es anónimo: no pedimos nombre ni correo. El PIN protege tus datos si alguien toma tu celular.</p>
+    ${tiene?`<label class="et">PIN actual</label><div class="pin-campos"><input id="pA" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="width:150px;letter-spacing:12px"></div>`:""}
+    <label class="et">Nuevo PIN</label><div class="pin-campos"><input id="pN" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="width:150px;letter-spacing:12px"></div>
+    <label class="et">Repite el nuevo PIN</label><div class="pin-campos"><input id="pR" type="password" inputmode="numeric" maxlength="4" autocomplete="off" style="width:150px;letter-spacing:12px"></div>
+    <button class="btn" id="pOk">Guardar PIN</button>
+    ${tiene?`<button class="btn peligro" id="pQuitar">Quitar PIN</button>`:""}
+    <button class="btn sec" id="pNo">Cancelar</button>`);
+  const actualOk=()=>!tiene || hashPin($("#pA").value,D.pinSal)===D.pinHash;
+  $("#pOk").onclick=()=>{
+    const n=$("#pN").value, r=$("#pR").value;
+    if(!actualOk()){ aviso("El PIN actual no es correcto"); return; }
+    if(!/^\d{4}$/.test(n)){ aviso("El PIN debe tener 4 números"); return; }
+    if(n!==r){ aviso("Los PIN no coinciden"); return; }
+    D.pinSal=uid(); D.pinHash=hashPin(n,D.pinSal); guardar(); cerrarModal(); pintarPinTxt(); aviso("PIN guardado 🔒 Se pedirá al abrir la app");
+  };
+  if(tiene) $("#pQuitar").onclick=()=>{ if(!actualOk()){ aviso("El PIN actual no es correcto"); return; } D.pinHash=null; D.pinSal=null; guardar(); cerrarModal(); pintarPinTxt(); aviso("PIN eliminado"); };
+  $("#pNo").onclick=cerrarModal;
+}
+function pintarPinTxt(){ $("#btnPin").textContent = D.pinHash ? "(Acceso anónimo · PIN 🔒)" : "(Acceso anónimo · Crear PIN 🔓)"; }
+function bloquear(){ if(D.pinHash){ desbloqueado=false; pinIngresado=""; puntos(); $("#bloqueo").classList.add("ver"); } }
+
+/* ================= Menú del avatar ================= */
+function modalPerfil(){
+  abrirModal(`<h3>🌙 Mi Killa</h3><p class="nota">Acceso anónimo. Todo se guarda solo en este teléfono.</p>
+    <button class="btn" id="aPin">🔒 ${D.pinHash?"Cambiar PIN":"Crear PIN"}</button>
+    ${D.pinHash?`<button class="btn sec" id="aBloq">🌙 Bloquear ahora</button>`:""}
+    <button class="btn sec" id="aExp">💾 Descargar copia de mis datos</button>
+    <button class="btn peligro" id="aBorrar">🗑️ Borrar todos mis datos</button>
+    <button class="btn sec" id="aCerrar">Cerrar</button>`);
+  $("#aPin").onclick=modalPin;
+  if(D.pinHash) $("#aBloq").onclick=()=>{ cerrarModal(); bloquear(); };
+  $("#aExp").onclick=()=>{ const b=new Blob([JSON.stringify(D,null,2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="killa_copia_"+hoyStr()+".json"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); };
+  $("#aBorrar").onclick=()=>confirmar("¿Borrar todo?","Se eliminarán tus registros, temperaturas, recordatorios y PIN de este teléfono. No se puede deshacer.","Sí, borrar todo",()=>{ localStorage.removeItem(CLAVE); location.reload(); });
+  $("#aCerrar").onclick=cerrarModal;
+}
+
+/* ================= Navegación ================= */
+const TAB_DE={inicio:"inicio",registrar:"registrar",fertil:"registrar",aprende:"aprende",recordatorios:"inicio",centros:"centros"};
+function ir(v){
+  $$(".view").forEach(x=>x.classList.remove("activa"));
+  $("#v-"+v).classList.add("activa");
+  $$("#tabs button").forEach(b=>b.classList.toggle("activa",b.dataset.tab===TAB_DE[v]));
+  if(v==="fertil") pintarFertil();
+  if(v==="recordatorios"){ $("#rFecha").value=$("#rFecha").value||hoyStr(); pintarRecordatorios(); }
+  if(v==="registrar"){ dibujarCalendario(); historial(); cargarCfg(); }
+  window.scrollTo({top:0,behavior:"instant" in window?"instant":"auto"});
+  if(location.hash!=="#"+v) history.replaceState(null,"","#"+v);
+}
+
+function refrescar(){
+  dibujarAnillo(); textoTemp();
+  if($("#v-registrar").classList.contains("activa")){ dibujarCalendario(); historial(); cargarCfg(); }
+  if($("#v-fertil").classList.contains("activa")) pintarFertil();
+}
+
+/* ================= Eventos ================= */
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const irA=t.closest("[data-ir]"); if(irA){ e.preventDefault(); ir(irA.dataset.ir); return; }
+  const tab=t.closest("[data-tab]"); if(tab){ ir(tab.dataset.tab); return; }
+  const dia=t.closest("#calendario [data-f]"); if(dia){ cargarRegistro(dia.dataset.f); $("#regTitulo").scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  const ed=t.closest("[data-editar]"); if(ed){ cargarRegistro(ed.dataset.editar); $("#regTitulo").scrollIntoView({behavior:"smooth"}); return; }
+  const br=t.closest("[data-borrar-reg]"); if(br){ const k=br.dataset.borrarReg; confirmar("¿Borrar registro?","Se borrará el registro del "+bonita(k)+".","Borrar",()=>{ delete D.registros[k]; D.periodos=D.periodos.filter(p=>p!==k); guardar(); refrescar(); aviso("Registro borrado"); }); return; }
+  const bt=t.closest("[data-borrar-temp]"); if(bt){ delete D.temps[bt.dataset.borrarTemp]; guardar(); refrescar(); aviso("Temperatura borrada"); return; }
+  const fi=t.closest("[data-ficha]"); if(fi){ fi.parentElement.classList.toggle("abierta"); return; }
+  const fl=t.closest("[data-filtro]"); if(fl){ filtro=fl.dataset.filtro; pintarAprende(); return; }
+  const tp=t.closest("[data-tipo]"); if(tp){ tipoSel=tp.dataset.tipo; pintarTipos(); const ej={pastilla:"Tomar pastilla anticonceptiva",inyeccion:"Inyectable trimestral",cita:"Cita en el centro de salud",otro:""}; if(!$("#rTitulo").value || Object.values(ej).includes($("#rTitulo").value)) $("#rTitulo").value=ej[tipoSel]; return; }
+  const hc=t.closest("[data-hecho]"); if(hc){ const r=D.recordatorios.find(x=>x.id===hc.dataset.hecho); if(r){ r.hechos=r.hechos||[]; const h=hoyStr(), i=r.hechos.indexOf(h); if(i>=0) r.hechos.splice(i,1); else { r.hechos.push(h); r.hechos=r.hechos.slice(-60); aviso("¡Bien hecho! ✅"); } guardar(); pintarRecordatorios(); } return; }
+  const brr=t.closest("[data-borrar-rec]"); if(brr){ D.recordatorios=D.recordatorios.filter(x=>x.id!==brr.dataset.borrarRec); guardar(); pintarRecordatorios(); aviso("Recordatorio borrado"); return; }
+  const bc=t.closest("[data-borrar-centro]"); if(bc){ D.centrosExtra=D.centrosExtra.filter(x=>x.id!==bc.dataset.borrarCentro); guardar(); pintarCentros(); return; }
+});
+$("#btnTemp").onclick=modalTemp;
+$("#btnPin").onclick=modalPin;
+$("#btnAvatar").onclick=modalPerfil;
+$("#btnGuardarReg").onclick=guardarRegistro;
+$("#btnIniPeriodo").onclick=iniciarPeriodo;
+$("#regFecha").onchange=e=>{ if(e.target.value) cargarRegistro(e.target.value); };
+$("#calPrev").onclick=()=>{ calMes.setMonth(calMes.getMonth()-1); dibujarCalendario(); };
+$("#calNext").onclick=()=>{ calMes.setMonth(calMes.getMonth()+1); dibujarCalendario(); };
+$("#btnGuardarCfg").onclick=()=>{
+  const c=parseInt($("#cfgCiclo").value,10), p=parseInt($("#cfgPeriodo").value,10), u=$("#cfgUltima").value;
+  if(!(c>=21&&c<=45)){ aviso("El ciclo debe estar entre 21 y 45 días"); return; }
+  if(!(p>=2&&p<=10)){ aviso("Los días de sangrado deben estar entre 2 y 10"); return; }
+  if(!u || difDias(hoyStr(),u)>0){ aviso("Elige una fecha válida (no futura)"); return; }
+  D.ciclo=c; D.periodo=p; D.ultima=u; if(!D.periodos.includes(u)){ D.periodos.push(u); D.periodos.sort(); }
+  guardar(); refrescar(); aviso("Ciclo actualizado 🌸");
+};
+$("#btnGuardarTemp").onclick=()=>{ if(guardarTemp($("#tFecha").value,$("#tValor").value)) $("#tValor").value=""; };
+$("#lngEs").onclick=()=>{ D.idioma="es"; guardar(); pintarAprende(); };
+$("#lngQu").onclick=()=>{ D.idioma="qu"; guardar(); pintarAprende(); };
+$("#btnAgregarRec").onclick=agregarRec;
+$("#btnNotif").onclick=()=>{
+  if(!("Notification" in window)){ aviso("Tu navegador no permite notificaciones; verás los avisos dentro de la app"); return; }
+  Notification.requestPermission().then(p=>aviso(p==="granted"?"Notificaciones activadas 🔔":"Sin permiso: verás los avisos dentro de la app"));
+};
+$("#btnAgregarCentro").onclick=()=>{
+  const n=$("#cNombre").value.trim(); if(!n){ aviso("Escribe el nombre del centro"); return; }
+  D.centrosExtra.push({id:uid(),n,d:$("#cDir").value.trim(),t:$("#cTel").value.trim()}); guardar();
+  $("#cNombre").value=$("#cDir").value=$("#cTel").value=""; pintarCentros(); aviso("Centro guardado ⭐");
+};
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ refrescar(); revisarAlarmas(); } });
+
+/* ================= Inicio ================= */
+chips("#chFlujo","flujo",false); chips("#chSintomas","sintomas",true); chips("#chAnimo","animo",false);
+chips("#chMetodo","metodo",true); chips("#chRelacion","relacion",false);
+pintarTeclado(); pintarPinTxt(); pintarTipos(); pintarAprende(); pintarCentros();
+cargarRegistro(hoyStr()); refrescar();
+const inicial=(location.hash||"").slice(1); if(TAB_DE[inicial]) ir(inicial);
+bloquear();
+revisarAlarmas(); setInterval(revisarAlarmas,30000);
+
+// Modo app sin internet (si se publica junto con sw.js en Netlify)
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+})();
+</script>
+</body>
+</html>
